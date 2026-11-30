@@ -2,9 +2,16 @@ from aiogram import Bot, Dispatcher, types, F
 from aiogram.filters import Command
 import asyncio
 from keep_alive import keep_alive
+import os
 
-TOKEN = "TELEGRAM_BOT_TOKEN"
-CHANNEL_ID = "TELEGRAM_KANAL_USERNAME_OR_KANAL_LINK"
+TOKEN = os.getenv("BOT_TOKEN")
+CHANNEL_ID = os.getenv("CHANNEL_ID")
+
+if not TOKEN:
+    raise ValueError("BOT_TOKEN topilmadi!")
+
+if not CHANNEL_ID:
+    raise ValueError("CHANNEL_ID topilmadi!")
 
 
 bot = Bot(TOKEN)
